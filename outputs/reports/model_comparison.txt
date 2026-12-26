@@ -1,0 +1,29 @@
+=== logistic_regression ===
+F1 Score: 0.6875 | ROC AUC: 0.7519
+              precision    recall  f1-score   support
+
+           0       0.70      0.73      0.71        51
+           1       0.70      0.67      0.69        49
+
+    accuracy                           0.70       100
+   macro avg       0.70      0.70      0.70       100
+weighted avg       0.70      0.70      0.70       100
+
+Confusion Matrix: [[37, 14], [16, 33]]
+
+=== random_forest ===
+F1 Score: 0.6316 | ROC AUC: 0.7157
+              precision    recall  f1-score   support
+
+           0       0.65      0.69      0.67        51
+           1       0.65      0.61      0.63        49
+
+    accuracy                           0.65       100
+   macro avg       0.65      0.65      0.65       100
+weighted avg       0.65      0.65      0.65       100
+
+Confusion Matrix: [[35, 16], [19, 30]]
+
+=== Model Comparison ===
+Selected Model: logistic_regression (Test F1 = 0.6875, ROC AUC = 0.7519).
+Logistic Regression achieved higher test F1 (0.6875) and ROC AUC (0.7519) than Random Forest (F1 = 0.6316, ROC AUC = 0.7157). Because the dataset has 500 rows and 5 features with mostly monotonic relationships to reaction risk plus realistic label noise, Random Forest slightly overfit training noise while Logistic Regression generalized better to the held-out test set. Logistic Regression was therefore serialized to outputs/risk_model.joblib for Module 4.
